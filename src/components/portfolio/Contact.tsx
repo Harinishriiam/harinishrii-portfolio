@@ -10,7 +10,7 @@ export function Contact() {
     const data = new FormData(e.currentTarget);
     const subject = encodeURIComponent(`Portfolio inquiry from ${data.get("name")}`);
     const body = encodeURIComponent(`${data.get("message")}\n\n— ${data.get("name")} (${data.get("email")})`);
-    window.location.href = `mailto:harinishrii@example.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:harini.shrii.am@gmail.com?subject=${subject}&body=${body}`;
     setSent(true);
   };
 
@@ -29,10 +29,10 @@ export function Contact() {
               <h3 className="mb-6 font-display text-2xl text-gradient-luxe">Reach me</h3>
               <div className="space-y-4">
                 {[
-                  { icon: Mail, label: "Email", value: "harinishrii@example.com", href: "mailto:harinishrii@example.com" },
-                  { icon: Phone, label: "Phone", value: "+91 00000 00000", href: "tel:+910000000000" },
-                  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/harinishrii", href: "https://linkedin.com" },
-                  { icon: Github, label: "GitHub", value: "github.com/harinishriiam", href: "https://github.com/harinishriiam" },
+                  { icon: Mail, label: "Email", value: "harini.shrii.am@gmail.com", href: "mailto:harini.shrii.am@gmail.com" },
+                  { icon: Phone, label: "Phone", value: "+91 89034 91930", href: "tel:+918903491930" },
+                  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/harinishrii-a-m", href: "https://www.linkedin.com/in/harinishrii-a-m-a11500388" },
+                  { icon: Github, label: "GitHub", value: "github.com/Harinishriiam", href: "https://github.com/Harinishriiam" },
                 ].map((c) => (
                   <a
                     key={c.label}
