@@ -100,9 +100,9 @@ export function Hero() {
 
           <div className="flex items-center gap-4">
             {[
-              { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-              { icon: Github, href: "https://github.com/harinishriiam", label: "GitHub" },
-              { icon: Mail, href: "mailto:harinishrii@example.com", label: "Email" },
+              { icon: Linkedin, href: "https://www.linkedin.com/in/harinishrii-a-m-a11500388", label: "LinkedIn" },
+              { icon: Github, href: "https://github.com/Harinishriiam", label: "GitHub" },
+              { icon: Mail, href: "mailto:harini.shrii.am@gmail.com", label: "Email" },
             ].map(({ icon: Icon, href, label }) => (
               <a
                 key={label}
