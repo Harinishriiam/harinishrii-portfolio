@@ -3,7 +3,12 @@ import { useEffect, useState } from "react";
 import { Github, Linkedin, Mail, ArrowRight, Sparkles } from "lucide-react";
 import profile from "@/assets/profile.jpg";
 
-const roles = ["Frontend Developer", "AI Enthusiast", "Tech Entrepreneur", "Software Developer"];
+const roles = [
+  "a Software Developer",
+  "an Automation Engineer",
+  "an Agentic AI Enthusiast",
+  "a Web Developer",
+];
 
 function Typewriter() {
   const [i, setI] = useState(0);
@@ -73,7 +78,7 @@ export function Hero() {
           </h1>
 
           <p className="mb-3 text-lg text-muted-foreground sm:text-xl">
-            I am a <Typewriter />
+            I am <Typewriter />
           </p>
           <p className="mb-8 max-w-md text-sm leading-relaxed text-muted-foreground/80">
             Crafting elegant, intelligent digital experiences at the intersection of

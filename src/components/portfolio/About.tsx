@@ -1,7 +1,7 @@
 import { Reveal, SectionTitle } from "./Reveal";
 import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { Award, Code2, Lightbulb, Rocket } from "lucide-react";
+import { Code2, Lightbulb, Mic, Workflow } from "lucide-react";
 
 function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -25,10 +25,10 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
 }
 
 const cards = [
-  { icon: Code2, title: "Frontend Craft", desc: "Building beautiful, performant interfaces with modern web tech." },
-  { icon: Lightbulb, title: "AI Enthusiast", desc: "Exploring intelligent systems and prompt-driven workflows." },
-  { icon: Rocket, title: "Tech Entrepreneur", desc: "Co-founder of ELITE TECH — sustainable smart solutions." },
-  { icon: Award, title: "Academic Excellence", desc: "CGPA 9.47, multiple hackathon and pitch wins." },
+  { icon: Code2, title: "Web Developer", desc: "Building responsive, full-stack web applications and scalable digital experiences." },
+  { icon: Lightbulb, title: "Agentic AI Enthusiast", desc: "Exploring intelligent systems and prompt-driven workflows." },
+  { icon: Workflow, title: "Automation Engineer", desc: "Designing automated workflows and smart systems that streamline complex tasks." },
+  { icon: Mic, title: "Podcast Host", desc: "Hosting insightful conversations and sharing tech stories on Spotify." },
 ];
 
 export function About() {
