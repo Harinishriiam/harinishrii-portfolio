@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Reveal, SectionTitle } from "./Reveal";
 import { ExternalLink, ArrowUpRight } from "lucide-react";
@@ -6,6 +6,10 @@ import medicart from "@/assets/medicart.jpg";
 import skybound from "@/assets/skybound.jpg";
 import lunatone from "@/assets/lunatone.jpg";
 import foodbite from "@/assets/foodbite.jpg";
+import brandSafeAgent from "@/assets/brand-safe-marketing-agent.png.asset.json";
+import receiptTracker from "@/assets/receipt-expense-tracker.png.asset.json";
+import retinaScan from "@/assets/retina-scan-platform.png.asset.json";
+import contentCreatorAgent from "@/assets/content-creator-agent.png.asset.json";
 
 const projects = [
   {
@@ -36,37 +40,69 @@ const projects = [
     img: foodbite,
     link: "https://food-ordering-platform--hash1405.replit.app",
   },
+  {
+    title: "Brand-Safe Autonomous Visual Marketing Agent",
+    tag: "AI-Automation",
+    tech: ["n8n", "Gemini API", "Gmail", "Google Drive", "Sheets"],
+    desc: "Built a multi-agent marketing pipeline using Gemini API and n8n with automated Critic validation loops, JSON fallback parsing, AI image generation, Gmail approvals, and Drive/Sheets logging.",
+    img: brandSafeAgent.url,
+    link: null,
+  },
+  {
+    title: "Smart Receipt & Expense Tracker",
+    tag: "Cloud-AI",
+    tech: ["Python", "S3", "AWS Lambda", "Textract", "DynamoDB", "SNS"],
+    desc: "Developed an automated receipt-processing pipeline that parses receipt images into structured expense records with fault-tolerant fallback handling and automated budget-limit alerts.",
+    img: receiptTracker.url,
+    link: null,
+  },
+  {
+    title: "RetinaScan — AI-Powered Retinal Disease Detection and Screening Platform",
+    tag: "Healthcare-AI",
+    tech: ["Python", "Full Stack"],
+    desc: "Built an AI-powered retinal screening platform that analyzes uploaded eye fundus images to detect diabetic retinopathy, glaucoma, and macular degeneration early and produces structured severity and referral reports.",
+    img: retinaScan.url,
+    link: null,
+  },
+  {
+    title: "Multi-Platform Content Creator Agent",
+    tag: "AI-Automation",
+    tech: ["n8n Cloud", "Gemini API", "Tavily API", "Vector Store"],
+    desc: "Engineered an end-to-end content generation workflow that turns a single topic into multi-channel drafts by enriching topics with live web research, enforcing brand-voice guidelines, validating output quality, and routing posts for human sign-off.",
+    img: contentCreatorAgent.url,
+    link: null,
+  },
 ];
 
-const filters = ["All", "E-Commerce", "Travel", "Streaming", "AI · Food"];
+const filters = [
+  "All",
+  "E-Commerce",
+  "Travel",
+  "Streaming",
+  "AI · Food",
+  "AI-Automation",
+  "Cloud-AI",
+  "Healthcare-AI",
+];
 
 function TiltCard({ p }: { p: (typeof projects)[number] }) {
-  const ref = useRef<HTMLAnchorElement>(null);
   const [t, setT] = useState({ x: 0, y: 0 });
 
-  const onMove = (e: React.MouseEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
+  const onMove = (e: React.MouseEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
     setT({ x: -py * 8, y: px * 10 });
   };
 
-  return (
-    <a
-      ref={ref}
-      href={p.link}
-      target="_blank"
-      rel="noreferrer"
-      onMouseMove={onMove}
-      onMouseLeave={() => setT({ x: 0, y: 0 })}
-      className="group relative block overflow-hidden rounded-3xl glass border-gradient-gold transition-shadow hover:glow-pink"
-      style={{
-        transform: `perspective(1000px) rotateX(${t.x}deg) rotateY(${t.y}deg)`,
-        transition: "transform 0.2s ease-out",
-      }}
-    >
+  const cardClassName = "group relative block overflow-hidden rounded-3xl glass border-gradient-gold transition-shadow hover:glow-pink";
+  const cardStyle = {
+    transform: `perspective(1000px) rotateX(${t.x}deg) rotateY(${t.y}deg)`,
+    transition: "transform 0.2s ease-out",
+  };
+
+  const content = (
+    <>
       <div className="relative aspect-[16/10] overflow-hidden">
         <img
           src={p.img}
@@ -86,20 +122,49 @@ function TiltCard({ p }: { p: (typeof projects)[number] }) {
         <h3 className="mt-2 font-display text-2xl text-foreground transition-colors group-hover:text-gradient-pink">
           {p.title}
         </h3>
+        {p.tech && (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {p.tech.map((item) => (
+              <span
+                key={item}
+                className="rounded-full border border-border/60 px-2.5 py-1 text-[10px] leading-tight text-muted-foreground"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        )}
         <p className="mt-2 text-sm text-muted-foreground">{p.desc}</p>
-        <div className="mt-5 flex gap-3">
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-primary-foreground"
-            style={{ background: "var(--gradient-luxe)" }}
-          >
-            Live Demo <ExternalLink className="h-3 w-3" />
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full glass px-4 py-1.5 text-xs font-semibold text-foreground">
-            View Project
-          </span>
-        </div>
+        {p.link && (
+          <div className="mt-5 flex gap-3">
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-primary-foreground"
+              style={{ background: "var(--gradient-luxe)" }}
+            >
+              Live Demo <ExternalLink className="h-3 w-3" />
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full glass px-4 py-1.5 text-xs font-semibold text-foreground">
+              View Project
+            </span>
+          </div>
+        )}
       </div>
+    </>
+  );
+
+  const interactiveProps = {
+    onMouseMove: onMove,
+    onMouseLeave: () => setT({ x: 0, y: 0 }),
+    className: cardClassName,
+    style: cardStyle,
+  };
+
+  return p.link ? (
+    <a href={p.link} target="_blank" rel="noreferrer" {...interactiveProps}>
+      {content}
     </a>
+  ) : (
+    <article {...interactiveProps}>{content}</article>
   );
 }
 
